@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Tide — chain words through the tide letter</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app" aria-label="Word Tide game">
+  <header class="topbar">
+    <div class="brand"><span class="wave" aria-hidden="true">≈</span> WORD TIDE</div>
+    <div class="hud" id="hud" hidden>
+      <div class="hud-item"><span class="hud-label">SCORE</span><span class="hud-value" id="hud-score">0</span></div>
+      <div class="hud-item"><span class="hud-label">CHAIN</span><span class="hud-value" id="hud-chain">×1</span></div>
+      <div class="hud-item"><span class="hud-label">TIME</span><span class="hud-value" id="hud-time">90</span></div>
+    </div>
+  </header>
+
+  <section id="screen-title" class="screen">
+    <h1>WORD TIDE</h1>
+    <p class="tagline">Ride the letters. Chain your words. Beat the tide.</p>
+    <div class="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li><strong>Click letter tiles</strong> to spell a word, then press <kbd>Enter</kbd> or the <strong>Submit</strong> button. Each tile can be used once per word.</li>
+        <li><strong>Every word must hold the tide letter</strong> — the glowing letter of the round. Words without it wash away.</li>
+        <li><strong>Chain your words:</strong> after your first word, each new word must share at least one letter with the word before it. Every chained word raises your multiplier.</li>
+        <li><strong>Longer words score more.</strong> A word using the tide letter twice earns a splash bonus.</li>
+        <li>You have <strong>90 seconds</strong>. When the tide goes out, the round ends.</li>
+      </ol>
+      <p class="controls"><strong>Controls:</strong> mouse — click tiles, Submit, Clear &middot; keyboard — type letters to pick matching tiles, <kbd>Enter</kbd> submit, <kbd>Backspace</kbd> undo a tile, <kbd>Esc</kbd> clear</p>
+      <p class="twist">The twist: the tide letter and the chain rule turn a letter grid into a race — you are not just finding words, you are steering each word into the next one before the clock runs out.</p>
+    </div>
+    <button id="btn-start" class="big-btn" type="button">Start the round</button>
+    <p class="best-line" id="best-line" hidden>Best score so far: <strong id="best-score">0</strong></p>
+  </section>
+
+  <section id="screen-play" class="screen" hidden>
+    <div class="tide-banner">
+      <span>Tide letter: <strong class="tide-letter" id="tide-letter">E</strong></span>
+      <span id="tide-hint">every word must hold this letter</span>
+      <span class="prev-word">Last word: <strong id="prev-word">—</strong></span>
+    </div>
+    <div class="timebar"><div class="timebar-fill" id="timebar-fill"></div></div>
+    <div class="board-wrap">
+      <div class="grid" id="grid" role="grid" aria-label="letter grid"></div>
+      <aside class="side">
+        <div class="current">
+          <span class="current-label">Your word</span>
+          <span class="current-word" id="current-word">&nbsp;</span>
+        </div>
+        <div class="actions">
+          <button id="btn-submit" class="btn" type="button">Submit ⏎</button>
+          <button id="btn-clear" class="btn ghost" type="button">Clear ⎋</button>
+        </div>
+        <p class="feedback" id="feedback" aria-live="polite">Pick tiles to spell a word.</p>
+        <div class="found">
+          <h3>Words found <span id="found-count">(0)</span></h3>
+          <ul id="found-list"></ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="screen-end" class="screen" hidden>
+    <h1>The tide is out!</h1>
+    <p class="tagline">Round over — here is how you rode it.</p>
+    <div class="results">
+      <div class="result-big"><span class="hud-label">FINAL SCORE</span><span class="result-score" id="end-score">0</span></div>
+      <dl class="result-stats">
+        <div><dt>Words found</dt><dd id="end-words">0</dd></div>
+        <div><dt>Best word</dt><dd id="end-best">—</dd></div>
+        <div><dt>Longest chain</dt><dd id="end-chain">×1</dd></div>
+        <div><dt>Tide bonuses</dt><dd id="end-bonus">0</dd></div>
+      </dl>
+      <ul class="end-list" id="end-list"></ul>
+    </div>
+    <button id="btn-again" class="big-btn" type="button">Play again</button>
+    <button id="btn-title" class="btn ghost" type="button">How to play</button>
+  </section>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
